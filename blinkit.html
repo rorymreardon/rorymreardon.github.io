@@ -101,33 +101,35 @@
     <p class="lead">Now I'm turning Blinkit into a keychain you can carry around, using an ESP32 with a round touchscreen.</p>
   </div>
   <div class="boxes">
-    <div class="box"><h3>Face Lab</h3><p>Before writing any firmware, I designed Face Lab, a browser tool for planning his face on the round screen: eye shapes, pupils, mouths, and animated moods.</p></div>
-    <div class="box"><h3>Touch controls</h3><p>Stroke to pet him, tap to poke him, and hold to open a menu.</p></div>
-    <div class="box"><h3>Friends</h3><p>Two Blinkits can meet over Bluetooth, and if both owners agree, they can hatch a baby that mixes both of their looks.</p></div>
-    <div class="box"><h3>Privacy</h3><p>There's a mode that turns Bluetooth off completely if you want him to keep to himself.</p></div>
+    <div class="box"><h3>Face Lab</h3><p>Before writing the round-screen firmware, I'm designing the whole keychain in Face Lab, a browser tool that runs his 240×240 round screen: moods, menus, and every feature below. His face is now just big eyes on black, like the FPGA version.</p></div>
+    <div class="box"><h3>Eye genes</h3><p>Every hatch rolls his eye colors and pupils from six rarity tiers, from plain colors up to animated eyes. Babies inherit from both parents, with a small chance of a mutation.</p></div>
+    <div class="box"><h3>Daily care</h3><p>You feed him by dragging food to his face, play by flicking a ball he chases, and pet him by rubbing the screen. Baths and treat tricks add more. Daily care builds your bond, and skipping days makes him mopey.</p></div>
+    <div class="box"><h3>Study mode</h3><p>A 30-minute focus, 5-minute break timer where he works on his own book, notebook, or laptop next to you and snacks on breaks. Friends' Blinkits can join at a shared library table.</p></div>
+    <div class="box"><h3>Friends</h3><p>Blinkits meet over Bluetooth and get friendlier when you say hi or bump them together. Partners can hatch a baby, and a coin flip decides whose keychain it goes to. A privacy mode turns Bluetooth off completely.</p></div>
+    <div class="box"><h3>Battery</h3><p>He gets sleepy when the battery is low, says goodnight when it's nearly empty, and naps while he charges.</p></div>
   </div>
   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:40px;padding:28px;margin-top:20px;background:var(--panel);border:1px solid var(--line);border-radius:8px">
-    <video src="assets/facelab-demo.mp4" poster="assets/facelab-demo-poster.jpg" controls playsinline muted preload="metadata" style="flex:0 1 360px;width:360px;max-width:100%;aspect-ratio:1/1;object-fit:cover"></video>
+    <video src="assets/facelab2-moods.mp4" poster="assets/facelab2-moods-poster.jpg" autoplay loop controls playsinline muted preload="metadata" style="flex:0 1 360px;width:360px;max-width:100%;aspect-ratio:1/1;object-fit:cover"></video>
     <div style="flex:999 1 320px;display:flex;flex-direction:column;gap:12px">
-      <p class="kicker">Video · 52 sec</p>
-      <h3 style="font-size:22px">Face Lab in action</h3>
-      <p>Me clicking through the keychain's whole interface in Face Lab: moods, petting, the menu, and meeting another Blinkit.</p>
+      <p class="kicker">Video · 22 sec</p>
+      <h3 style="font-size:22px">His moods in Face Lab</h3>
+      <p>Idle, happy, petted, loved, surprised, angry, sad, dizzy, cold, wheee, and asleep. Every mood is drawn with just his eyes: they squash, tilt, hop, and change shape instead of using a mouth or eyebrows.</p>
     </div>
   </div>
   <div class="gallery sq" style="margin-top:20px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))">
-    <figure><img src="assets/facelab-welcome.jpg" alt="Welcome screen: Hi, I'm Nub"><figcaption>first boot</figcaption></figure>
-    <figure><img src="assets/facelab-letter-wheel.jpg" alt="Letter wheel for typing a name on the round screen"><figcaption>letter wheel naming</figcaption></figure>
-    <figure><img src="assets/facelab-idle.jpg" alt="Idle face with big blue eyes"><figcaption>idle</figcaption></figure>
-    <figure><img src="assets/facelab-petted.jpg" alt="Happy face after being petted"><figcaption>petted</figcaption></figure>
-    <figure><img src="assets/facelab-menu.jpg" alt="Round menu with volume, mute, sleep, and friends buttons"><figcaption>hold-to-open menu</figcaption></figure>
-    <figure><img src="assets/facelab-group.jpg" alt="Group meetup with four Blinkits"><figcaption>Bluetooth meetup</figcaption></figure>
-    <figure><img src="assets/facelab-partner-baby.jpg" alt="Two partnered Blinkits with their baby"><figcaption>partners and a baby</figcaption></figure>
-    <figure><img src="assets/facelab-hatch-confetti.jpg" alt="A new Blinkit hatching with confetti"><figcaption>hatching</figcaption></figure>
+    <figure><img src="assets/facelab2-idle.jpg" alt="Blinkit idle with one animated aurora eye and one green eye"><figcaption>legendary eyes</figcaption></figure>
+    <figure><img src="assets/facelab2-genes.jpg" alt="Six Blinkit faces showing eye genes from common to mythic"><figcaption>eye genes by rarity</figcaption></figure>
+    <figure><img src="assets/facelab2-feed.jpg" alt="Dragging a burger toward Blinkit to feed him"><figcaption>drag to feed</figcaption></figure>
+    <figure><img src="assets/facelab2-care.jpg" alt="Care screen with feed, pet, play, bath and trick buttons"><figcaption>daily care</figcaption></figure>
+    <figure><img src="assets/facelab2-study.jpg" alt="Blinkit studying with a tiny laptop during a focus session"><figcaption>study mode</figcaption></figure>
+    <figure><img src="assets/facelab2-library.jpg" alt="Four Blinkits studying together at library tables"><figcaption>studying with friends</figcaption></figure>
+    <figure><img src="assets/facelab2-mutation.jpg" alt="A mutated baby revealed above a coin flip"><figcaption>baby coin flip, with a mutation</figcaption></figure>
+    <figure><img src="assets/facelab2-charging.jpg" alt="Blinkit asleep while charging"><figcaption>charging nap</figcaption></figure>
   </div>
-  <figure style="margin-top:20px"><img src="assets/face-lab.jpg" alt="The full Face Lab tool with the round preview and design controls" style="aspect-ratio:auto"><figcaption>The Face Lab tool: eye shapes, pupils, moods</figcaption></figure>
+  <figure style="margin-top:20px"><img src="assets/facelab2-tool.jpg" alt="The full Face Lab tool with the round preview, mood buttons and design controls" style="aspect-ratio:auto"><figcaption>The Face Lab tool</figcaption></figure>
   <div class="boxes" style="margin-top:20px">
-    <div class="box"><h3>Where it stands</h3><p>Right now his brain runs on an ESP32 on a breadboard, with buttons to pet, poke, and play, a buzzer for sounds, and a small LCD for his face while I wait on the round screen.</p></div>
-    <div class="box"><h3>Next</h3><ol><li>Round-screen firmware</li><li>Bluetooth meetups</li><li>3D-printed case</li><li>Custom PCB</li></ol></div>
+    <div class="box"><h3>Where it stands</h3><p>His brain runs on an ESP32 on a breadboard, with buttons to pet, poke, and play, a buzzer for sounds, and a small LCD for his face. The Face Lab design is nearly done, and I'm now checking it against the real hardware: battery life, keeping time, and how readable everything is on a small round screen.</p></div>
+    <div class="box"><h3>Next</h3><ol><li>Pick the final round-screen board</li><li>Round-screen firmware</li><li>Bluetooth meetups</li><li>3D-printed case</li><li>Custom PCB</li></ol></div>
   </div>
   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:40px;padding:28px;margin-top:20px;background:var(--panel);border:1px solid rgba(74,222,128,.5);border-radius:8px">
     <video src="assets/esp32-breadboard.mp4" poster="assets/esp32-breadboard-poster.jpg" controls muted playsinline preload="metadata" style="flex:0 1 300px;width:300px;max-width:100%;aspect-ratio:9/16;object-fit:cover"></video>
