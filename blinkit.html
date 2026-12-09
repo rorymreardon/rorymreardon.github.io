@@ -24,7 +24,7 @@
   <p class="lead">Blinkit is a digital friend, kind of like a Tamagotchi. He started as my final project for my Verilog class, running on an FPGA, and now I'm turning him into an ESP32 keychain with a round touchscreen. Blinkit is my idea and my design. I used AI along the way to help write and debug the Verilog, then tested everything on the board myself.</p>
 </header>
 
-<img class="heroimg" src="assets/blinkit-setup.jpg" alt="Blinkit's face on a VGA monitor, driven by the Nexys A7 board on the desk">
+<img class="heroimg" src="assets/blinkit-hero.jpg" alt="Blinkit with heart eyes and with a sad tear on a VGA monitor, and the Nexys A7 board in its case spelling HELLO on the 7-segment display">
 
 <div class="facts">
   <div><span class="k">PLATFORMS</span><span>Nexys A7-100T, ESP32-S3</span></div>
@@ -48,12 +48,11 @@
     <div class="box"><h3>Mood display</h3><p>The board's 7-segment display spells out how he's feeling.</p></div>
   </div>
   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:40px;padding:28px;margin-top:20px;background:var(--panel);border:1px solid rgba(74,222,128,.5);border-radius:8px">
-    <video src="assets/blinkit-fpga-demo.mp4" poster="assets/blinkit-fpga-demo-poster.jpg" controls muted playsinline preload="metadata" style="flex:0 1 320px;width:320px;max-width:100%;aspect-ratio:9/16;object-fit:cover"></video>
+    <video src="assets/blinkit-final-demo.mp4" poster="assets/blinkit-final-demo-poster.jpg" controls muted playsinline preload="metadata" style="flex:0 1 320px;width:320px;max-width:100%;aspect-ratio:9/16;object-fit:cover"></video>
     <div style="flex:999 1 320px;display:flex;flex-direction:column;gap:12px">
       <p class="kicker">Video · 40 sec</p>
       <h3 style="font-size:22px">See him react</h3>
-      <p>Pressing the board's buttons changes his mood on the monitor. Here he goes from idle to happy to angry after getting poked too many times.</p>
-      <p class="muted" style="font-size:15px">Recorded on an earlier version.</p>
+      <p>He hatches from an egg, then I press the board's buttons and his mood changes on the monitor: surprised, heart eyes, star eyes, and angry after getting poked too many times.</p>
     </div>
   </div>
   <div class="stat" style="margin-top:20px">
@@ -62,14 +61,25 @@
   </div>
   <div style="display:flex;flex-direction:column;gap:14px;margin-top:40px">
     <h3>On real hardware</h3>
-    <p>A few of his faces on a real monitor. His eye color is random every time he hatches.</p>
+    <p>Some of his faces on the monitor. His look is random every time he hatches.</p>
     <div class="gallery sq">
-      <figure><img src="assets/bk-idle.jpg" alt="Idle Blinkit with green tilted oval eyes"><figcaption>idle · green eyes</figcaption></figure>
-      <figure><img src="assets/bk-angry.jpg" alt="Angry Blinkit with a V-shaped furrow"><figcaption>angry</figcaption></figure>
-      <figure><img src="assets/bk-white.jpg" alt="Blinkit with white eyeballs and yellow pupils"><figcaption>idle · white eyeballs</figcaption></figure>
-      <figure><img src="assets/bk-sleepy.jpg" alt="Sleepy Blinkit with half-closed eyes"><figcaption>sleepy</figcaption></figure>
-      <figure><img src="assets/bk-squint.jpg" alt="Blinkit with eyes squeezed shut"><figcaption>squeezed shut</figcaption></figure>
+      <figure><img src="assets/bk2-egg.jpg" alt="Blinkit's egg cracking before he hatches"><figcaption>hatching</figcaption></figure>
+      <figure><img src="assets/bk2-heart.jpg" alt="Blinkit with pink heart eyes"><figcaption>heart eyes</figcaption></figure>
+      <figure><img src="assets/bk2-happy.jpg" alt="Happy Blinkit with curved closed eyes"><figcaption>happy</figcaption></figure>
+      <figure><img src="assets/bk2-sunny.jpg" alt="Idle Blinkit with yellow eyes and orange pupils"><figcaption>idle · random colors</figcaption></figure>
+      <figure><img src="assets/bk2-surprised.jpg" alt="Surprised Blinkit with wide eyes and tiny pupils"><figcaption>surprised</figcaption></figure>
+      <figure><img src="assets/bk2-star.jpg" alt="Blinkit with star-shaped pupils"><figcaption>star eyes</figcaption></figure>
     </div>
+    <div class="gallery" style="margin-top:6px;grid-template-columns:repeat(2,minmax(0,1fr))">
+      <figure><img src="assets/bk2-sad.jpg" alt="Pressing a button on the Nexys A7 while Blinkit looks sad with a tear" style="aspect-ratio:3/4;object-position:center 30%"><figcaption>Poke him too much and he gets sad</figcaption></figure>
+      <figure><img src="assets/bk2-hello.jpg" alt="The Nexys A7 in its case with the 7-segment display spelling HELLO" style="aspect-ratio:3/4"><figcaption>The 7-segment display says hello</figcaption></figure>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:14px;margin-top:40px">
+    <h3>Checking it in simulation</h3>
+    <p>Before loading the board, I ran the logic in Vivado simulation. Each button press (pet, poke, play, shake) moves his mood and fires a matching sound, and the debouncer turns a bouncy button press into one clean edge so one press only counts once.</p>
+    <figure><img src="assets/sim-fsm.png" alt="Vivado waveform of the mood state machine responding to button presses" style="aspect-ratio:auto;object-fit:contain;background:#000"><figcaption>Mood state machine</figcaption></figure>
+    <figure><img src="assets/sim-debounce.png" alt="Vivado waveform of the button debouncer" style="aspect-ratio:auto;object-fit:contain;background:#000"><figcaption>Button debouncer</figcaption></figure>
   </div>
 </section>
 
@@ -81,7 +91,8 @@
   </div>
   <div class="boxes">
     <div class="box"><h3>Face Lab</h3><p>Before writing any firmware, I designed Face Lab, a browser tool for planning his face on the round screen: eye shapes, pupils, mouths, and animated moods.</p></div>
-    <div class="box"><h3>Touch controls</h3><p>Stroke to pet him, tap to poke him, and hold to open a menu.</p></div>
+    <div class="box"><h3>Study buddy</h3><p>He studies along with you on a focus timer, and nearby Blinkits can join a group study session.</p></div>
+    <div class="box"><h3>Touch controls</h3><p>Stroke to pet him, tap to poke him, drag food over to feed him, and hold to open a menu.</p></div>
     <div class="box"><h3>Friends</h3><p>Two Blinkits can meet over Bluetooth, and if both owners agree, they can hatch a baby that mixes both of their looks.</p></div>
     <div class="box"><h3>Privacy</h3><p>There's a mode that turns Bluetooth off completely if you want him to keep to himself.</p></div>
   </div>
@@ -102,8 +113,12 @@
     <figure><img src="assets/facelab-group.jpg" alt="Group meetup with four Blinkits"><figcaption>Bluetooth meetup</figcaption></figure>
     <figure><img src="assets/facelab-partner-baby.jpg" alt="Two partnered Blinkits with their baby"><figcaption>partners and a baby</figcaption></figure>
     <figure><img src="assets/facelab-hatch-confetti.jpg" alt="A new Blinkit hatching with confetti"><figcaption>hatching</figcaption></figure>
+    <figure><img src="assets/facelab-study.jpg" alt="Blinkit studying next to a laptop with a 30-minute focus timer"><figcaption>study timer</figcaption></figure>
+    <figure><img src="assets/facelab-library.jpg" alt="Four Blinkits studying together on library shelves"><figcaption>group study</figcaption></figure>
+    <figure><img src="assets/facelab-care.jpg" alt="Care menu with feed, pet, play, bath, and trick"><figcaption>care menu</figcaption></figure>
+    <figure><img src="assets/facelab-feed.jpg" alt="Dragging a burger to feed Blinkit"><figcaption>drag to feed</figcaption></figure>
   </div>
-  <figure style="margin-top:20px"><img src="assets/face-lab.jpg" alt="The full Face Lab tool with the round preview and design controls" style="aspect-ratio:auto"><figcaption>The Face Lab tool: eye shapes, pupils, moods</figcaption></figure>
+  <figure style="margin-top:20px"><img src="assets/face-lab-2.jpg" alt="The full Face Lab tool with the round keychain preview, moods, eye genes, and eye shapes" style="aspect-ratio:auto"><figcaption>The Face Lab tool: moods, eye genes, eye shapes, pupils</figcaption></figure>
   <div class="boxes" style="margin-top:20px">
     <div class="box"><h3>Where it stands</h3><p>Right now his brain runs on an ESP32 on a breadboard, with buttons to pet, poke, and play, a buzzer for sounds, and a small LCD for his face while I wait on the round screen.</p></div>
     <div class="box"><h3>Next</h3><ol><li>Round-screen firmware</li><li>Bluetooth meetups</li><li>3D-printed case</li><li>Custom PCB</li></ol></div>
